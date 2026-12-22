@@ -1,0 +1,6 @@
+{
+  "name": "uk-grid-carbon",
+  "private": true,
+  "description": "Finds the lowest-carbon time to use electricity in each region of Great Britain",
+  "scripts": { "test": "node --test" }
+}

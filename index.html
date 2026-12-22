@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon window: when is GB electricity cleanest?</title>
+<meta name="description" content="Pick your region and see the lowest-carbon time to use electricity in the next 48 hours, from the live NESO forecast.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2382caf7'/%3E%3Cpath d='M2 5h3v9H2zM11 3h3v11h-3z' fill='%232b78ad'/%3E%3Cpath d='M6.500 10h3v4h-3z' fill='%23081f33'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sky">
+  <div class="wrap">
+    <p class="name">Carbon window</p>
+    <form id="controls" class="controls">
+      <label>Region<select id="region"></select></label>
+      <label>Or postcode
+        <span class="join"><input id="postcode" autocomplete="postal-code" placeholder="S10" maxlength="8" size="8"><button id="find" type="submit">Find</button></span>
+      </label>
+      <label>What are you running?<select id="job"></select></label>
+      <label>Hours<input id="hours" type="number" min="0.5" max="12" step="0.5"></label>
+      <label>Energy, kWh<input id="kwh" type="number" min="0.1" max="100" step="0.1"></label>
+      <label>Finish within<select id="limit"><option value="12">12 hours</option><option value="24">24 hours</option><option value="48">48 hours</option></select></label>
+    </form>
+    <p id="formNote" class="note" role="status"></p>
+
+    <div aria-live="polite">
+      <h1 id="answer">Loading the live forecast…</h1>
+      <p id="why" class="why"></p>
+    </div>
+    <p id="problem" class="problem" role="alert" hidden></p>
+
+    <figure id="chartBox" hidden>
+      <figcaption>Forecast carbon intensity, gCO₂ per kWh, half hour by half hour</figcaption>
+      <div id="chart" class="chart" tabindex="0" role="group" aria-label="Forecast chart. Use the left and right arrow keys to read each half hour.">
+        <svg id="svg" aria-hidden="true"></svg>
+        <div id="tip" class="tip" role="status" hidden></div>
+      </div>
+      <details><summary>Show the numbers as a table</summary>
+        <div class="scroll"><table><thead><tr><th>Starts (UK time)</th><th>gCO₂/kWh</th><th>Level</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </details>
+    </figure>
+    <p id="fresh" class="note"></p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap two">
+    <div>
+      <h2 id="mixTitle">What is generating the power now</h2>
+      <div id="mix" class="bars"><p>Loading…</p></div>
+      <div class="how">
+      <h2>How the window is chosen</h2>
+      <ol>
+        <li>The site asks for your region’s next 48 hours, split into half hours.</li>
+        <li>It tries every possible start time and averages the forecast over the time your job takes.</li>
+        <li>It shows the start time with the lowest average that still finishes within your limit.</li>
+      </ol>
+      <p>The saving is your energy in kWh multiplied by the difference in average intensity between starting now and starting then. It assumes the job uses power evenly. The energy figures for each job are rough starting points: change them to match your appliance’s label.</p>
+      <p>These are average emissions for the electricity used in a region. They do not say which power station would respond if you switched something on. The figures cover generation only, and Great Britain only, so Northern Ireland is not included.</p>
+      </div>
+    </div>
+    <div>
+      <h2>All 14 regions now</h2>
+      <p class="sub">Forecast gCO₂/kWh for the latest half hour the API gives. Select one to switch to it.</p>
+      <div id="regions" class="bars"><p>Loading…</p></div>
+    </div>
+  </section>
+
+  <section class="check"><div class="wrap">
+    <h2>Can you trust the forecast?</h2>
+    <div id="check"><p>Loading the last 13 days…</p></div>
+  </div></section>
+
+</main>
+<footer class="wrap">
+  <p>Data: <a href="https://carbonintensity.org.uk/">Carbon Intensity API</a>, National Energy System Operator, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This site calculates the windows and savings itself and is not affiliated with NESO. If you search by postcode, only the first half is sent to the API.</p>
+</footer>
+<script src="src/logic.js"></script>
+<script src="src/api.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
